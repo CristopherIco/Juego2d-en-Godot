@@ -1,0 +1,87 @@
+[gd_scene load_steps=13 format=3 uid="uid://dij6p56h0aipt"]
+
+[ext_resource type="Script" uid="uid://dokk38gjl2hcn" path="res://peligro.gd" id="1_3atob"]
+[ext_resource type="Texture2D" uid="uid://bmwe72nj7eul4" path="res://assets/Pixel fire asset pack v1.2/Pixel Fire Asset Pack Floored/fire asset blue floored/Group 4 - 1/Group 4 - 1.png" id="1_jhqeo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3atob"]
+size = Vector2(25, 32.5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2p5ya"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdhik"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b3kuk"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_27o2h"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(96, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hpeb7"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(128, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s1suu"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(160, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ioc62"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(192, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nvrnq"]
+atlas = ExtResource("1_jhqeo")
+region = Rect2(224, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_042hp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2p5ya")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdhik")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b3kuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_27o2h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hpeb7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s1suu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ioc62")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nvrnq")
+}],
+"loop": true,
+"name": &"flame",
+"speed": 12.0
+}]
+
+[node name="Peligro" type="Area2D"]
+script = ExtResource("1_3atob")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(40, 89.25)
+shape = SubResource("RectangleShape2D_3atob")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(40, 79)
+sprite_frames = SubResource("SpriteFrames_042hp")
+animation = &"flame"
+autoplay = "flame"
+frame_progress = 0.25530666
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

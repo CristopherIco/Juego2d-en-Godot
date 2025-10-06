@@ -1,0 +1,12 @@
+[gd_scene load_steps=2 format=3 uid="uid://nx2xpqqotyif"]
+
+[ext_resource type="Script" uid="uid://cf7vmsvdkij88" path="res://comportamiento_patrulla.gd" id="1_oxdl6"]
+
+[node name="ComportamientoPatrulla" type="Node"]
+script = ExtResource("1_oxdl6")
+
+[node name="walldetector" type="RayCast2D" parent="."]
+target_position = Vector2(30, 0)
+
+[node name="floordetector" type="RayCast2D" parent="."]
+target_position = Vector2(30, 20)

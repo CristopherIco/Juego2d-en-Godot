@@ -1,0 +1,39 @@
+[gd_scene load_steps=4 format=3 uid="uid://cjwoyarn4jkjy"]
+
+[ext_resource type="Script" uid="uid://bww7epll3qg2u" path="res://hud.gd" id="1_37p78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+line_spacing = 5.0
+font_size = 25
+font_color = Color(0.21960784, 0.89411765, 0.7019608, 1)
+outline_size = 2
+
+[sub_resource type="LabelSettings" id="LabelSettings_37p78"]
+font_size = 45
+font_color = Color(1, 1, 0.42352942, 1)
+outline_size = 8
+outline_color = Color(0.18039216, 0.5411765, 1, 1)
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_37p78")
+
+[node name="CoinCounterLabel" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 32.0
+offset_right = 175.0
+offset_bottom = 107.0
+text = "Monedas: 0
+"
+label_settings = SubResource("LabelSettings_ycdy4")
+
+[node name="MessageLabel" type="Label" parent="."]
+visible = false
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 0.67
+offset_left = 460.0
+offset_top = 271.0
+offset_right = -628.0
+offset_bottom = -140.16
+text = "Victoria !"
+label_settings = SubResource("LabelSettings_37p78")

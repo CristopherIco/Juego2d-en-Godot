@@ -1,0 +1,79 @@
+[gd_scene load_steps=15 format=3 uid="uid://pibkfailup8j"]
+
+[ext_resource type="Texture2D" uid="uid://dr16f6pc2ntdo" path="res://assets/Sprites/Eleonore/Idle/Idle1.png" id="1_mtbpm"]
+[ext_resource type="Script" uid="uid://cmqxivxwto4cx" path="res://enemigo_base.gd" id="1_rdhv1"]
+[ext_resource type="Texture2D" uid="uid://bdg6piydtdwaw" path="res://assets/Sprites/Eleonore/Idle/Idle2.png" id="2_rdhv1"]
+[ext_resource type="Texture2D" uid="uid://cvn4irb12w33r" path="res://assets/Sprites/Eleonore/Idle/Idle3.png" id="3_bsqdo"]
+[ext_resource type="Texture2D" uid="uid://c5qttqiedwf26" path="res://assets/Sprites/Eleonore/Idle/Idle4.png" id="4_5cbuv"]
+[ext_resource type="Texture2D" uid="uid://bs8rqpjkbxfff" path="res://assets/Sprites/Eleonore/Idle/Idle5.png" id="5_fbyrm"]
+[ext_resource type="Texture2D" uid="uid://df73w716qq74t" path="res://assets/Sprites/Eleonore/Idle/Idle6.png" id="6_cxb02"]
+[ext_resource type="Texture2D" uid="uid://ck1vuhn58jjrb" path="res://assets/Sprites/Eleonore/Idle/Idle7.png" id="7_r6ypn"]
+[ext_resource type="Texture2D" uid="uid://dp15hgyngs4rt" path="res://assets/Sprites/Eleonore/Idle/Idle8.png" id="8_vgksu"]
+[ext_resource type="Texture2D" uid="uid://e45yii0ryvwg" path="res://assets/Sprites/Eleonore/Idle/Idle9.png" id="9_5weck"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xfb7l"]
+atlas = ExtResource("1_mtbpm")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0sktr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xfb7l")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_rdhv1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_bsqdo")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_5cbuv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_fbyrm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_cxb02")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_r6ypn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_vgksu")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_5weck")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_aip3a"]
+radius = 11.0
+height = 54.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rdhv1"]
+size = Vector2(24, 4)
+
+[node name="EnemigoBase" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1_rdhv1")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(101, 82)
+sprite_frames = SubResource("SpriteFrames_0sktr")
+frame_progress = 0.06349054
+flip_h = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(102, 82)
+shape = SubResource("CapsuleShape2D_aip3a")
+
+[node name="StompDetector" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompDetector"]
+position = Vector2(102, 54)
+shape = SubResource("RectangleShape2D_rdhv1")
+
+[connection signal="body_entered" from="StompDetector" to="." method="_on_stomp_detector_body_entered"]

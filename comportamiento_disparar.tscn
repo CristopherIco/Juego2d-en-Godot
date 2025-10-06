@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://dpvhbib4a1gj8"]
+
+[ext_resource type="Script" uid="uid://dbohutlv3ycpk" path="res://comportamiento_disparar.gd" id="1_0luxs"]
+
+[node name="ComportamientoDisparar" type="Node"]
+script = ExtResource("1_0luxs")
+
+[node name="FireRateTimer" type="Timer" parent="."]
+wait_time = 3.0
+autostart = true

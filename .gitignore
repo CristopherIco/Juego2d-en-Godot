@@ -1,0 +1,19 @@
+# Godot-specific ignores
+.godot/
+!.godot/icon.svg
+!.godot/project_name.godot
+
+# Archivos de configuración de importación y exportación que no quieres compartir
+export_presets.cfg
+*.import
+
+# Archivos compilados o exportados
+build/
+*.pck
+*.exe
+*.dmg
+*.apk
+*.aab
+
+# Archivos del editor Mono/C#
+.mono/

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cjwoyarn4jkjy"]
+
+[ext_resource type="Script" uid="uid://bopp6u61huwy8" path="res://coin_counter_label.gd" id="1_37p78"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+line_spacing = 5.0
+font_size = 25
+font_color = Color(0.21960784, 0.89411765, 0.7019608, 1)
+outline_size = 2
+
+[node name="HUD" type="CanvasLayer"]
+
+[node name="CoinCounterLabel" type="Label" parent="."]
+offset_left = 36.0
+offset_top = 32.0
+offset_right = 175.0
+offset_bottom = 107.0
+text = "Monedas: 0
+"
+label_settings = SubResource("LabelSettings_ycdy4")
+script = ExtResource("1_37p78")
